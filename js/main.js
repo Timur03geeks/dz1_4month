@@ -75,3 +75,30 @@ prev.onclick = () => {
 }
 
 autoSlider(index)
+
+// 2000mls = 2s
+setTimeout(() => {
+    console.log(1);
+    console.log(2);
+}, 2000)
+console.log(3);
+
+const button = document.querySelector(".button");
+button.onclick = () => {
+    setTimeout(() => {
+        console.log(1);
+    }, 500)
+    console.log(2);
+}
+console.log(3);
+
+const clear = document.querySelector(".clear");
+const interval = setInterval(() => {
+    console.log("ok");
+}, 1000)
+setTimeout(() => {
+    clearInterval(interval);
+}, 5000)
+// clear.onclick = () => {
+//     clearInterval(interval);
+// }    

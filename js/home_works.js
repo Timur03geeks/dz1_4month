@@ -17,13 +17,59 @@ button.addEventListener("click", () => {
 
 
 const child = document.querySelector(".child_block");
+const parent = document.querySelector(".parent_block");
 
-let position = 0;
-function move() {
-    if (position < 448) {
-        position++;
-        child.style.left = position + "px";
-        requestAnimationFrame(move);
-    }
+let posX = 0;
+let posY = 0;
+
+const totalWidth = parent.clientWidth - child.offsetWidth;
+const totalHeight = parent.clientHeight - child.offsetHeight;
+
+const move = () => {
+  if (posX < totalWidth && posY === 0) {
+    posX++;
+  } else if (posX === totalWidth && posY < totalHeight) {
+    posY++;
+  } else if (posY === totalHeight && posX > 0) {
+    posX--;
+  } else if (posX === 0 && posY > 0) {
+    posY--;
+  }
+
+  child.style.left = `${posX}px`;
+  child.style.top = `${posY}px`;
+  requestAnimationFrame(move);
 }
 move();
+
+
+const TimerBlock = document.querySelector(".time");
+const startBtn = document.getElementById("start");
+const stopBtn = document.getElementById("stop");
+const resetBtn = document.getElementById("reset");
+
+let seconds = 0;
+let timer = null;
+
+function updateTime() {
+  TimerBlock.innerText = seconds;
+}
+startBtn.addEventListener("click", () => {
+  if (timer !== null) return;
+  timer = setInterval(() => {
+    seconds++;
+    updateTime();
+  }, 1000);
+});
+
+stopBtn.addEventListener("click", () => {
+  clearInterval(timer);
+  timer = null;
+});
+
+resetBtn.addEventListener("click", () => {
+  clearInterval(timer);
+  seconds = 0;
+  timer = null;
+  updateTime();
+})
